@@ -12,7 +12,7 @@ fetch("/data/mission.json")
     .then(data => {
 
         images = data;
-
+        console.log(images)
         heroImage.src = images[0].image;
         heroImage.alt = images[0].alt;
 

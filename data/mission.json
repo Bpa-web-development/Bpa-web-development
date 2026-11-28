@@ -1,14 +1,18 @@
 [
     {
         "image": "/assets/images/20260518_095200.jpg",
-        "alt": "#"
+        "alt": "Image of Co-Leader, Brayden"
     },
     {
         "image": "/assets/images/Snapchat-585096878.jpg",
-        "alt": "#"
+        "alt": "Image of Leader, Keegan"
     },
     {
         "image": "/assets/images/IMG_0095.JPG",
-        "alt": "#"
+        "alt": "Image of Member, Benton"
+    },
+    {
+        "image": "/assets/images/DSCN0388.JPG",
+        "alt": "Image of Member, Sardar"
     }
 ]
