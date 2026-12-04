@@ -67,6 +67,9 @@
 
     function init() {
         const lines = $("#cartLines");
+        if (!lines) {
+            return; // Only the cart page has these sections.
+        }
         const empty = $("#cartEmpty");
         const undoBox = $("#cartUndo");
         const message = $("#cartPromoMsg");

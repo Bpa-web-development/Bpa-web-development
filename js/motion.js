@@ -1,5 +1,11 @@
+// Our Mission photo slideshow. This file loads on every page, so it stops quietly when the
+// slideshow isn't on the page instead of throwing errors.
+(function () {
 const heroImage = document.getElementById("heroMissionImage");
 const thumbnailContainer = document.getElementById("missionThumbnails");
+if (!heroImage || !thumbnailContainer) {
+    return;
+}
 
 let images = [];
 let currentImage = 0;
@@ -119,3 +125,4 @@ heroImage.addEventListener("mouseleave",()=>{
     isPaused = false;
 
 });
+})();
