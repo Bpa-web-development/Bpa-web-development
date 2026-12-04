@@ -2,8 +2,10 @@
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { root } from "./load-env.mjs";
+import { databaseUrl } from "../api/_lib/db.js";
 
-const url = process.env.DATABASE_URL || process.env.POSTGRES_URL;
+// Same lookup as the site itself, so any name the Neon or Vercel integration adds works here too.
+const url = databaseUrl();
 if (!url) {
     console.error("DATABASE_URL is not set. Put it in .env.local (see .env.example) or run: vercel env pull .env.local");
     process.exit(1);
