@@ -187,142 +187,73 @@
 
     <!-- <a href="/html/our-mission.html" class="team-link">Meet Our Team</a> -->
 
-    <body>
-    <a class="skip-link" href="#main">Skip to main content</a>
+    <!-- ==================== HERO SECTION ==================== -->
+  <main>
+    <section class="hero" id="hero">
+      <!-- Replace the src below with your own local photo path, e.g. "images/hero.jpg" -->
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1519501025264-65ba15a82390?auto=format&fit=crop&w=1920&q=85"
+          alt="Small town street culture"
+          class="hero-image"
+          id="heroImage"
+        />
+        <div class="hero-overlay"></div>
+      </div>
 
-    <main id="main">
-
-        <!-- Hero ------------------------------------------------------------>
-        <section class="homepage-hero-section">
-            <div class="homepage-hero_overlay">
-                <div class="homepage-hero_text_card">
-                    <div class="homepage-hero_text">
-                        <h1>Marlowby</h1>
-                        <p>Experience the life of a small town's culture</p>
-                        <!-- <a href="/html/specials.html" class="homepage-hero-button">Explore Specials</a> -->
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- Info rows (image and text alternate) ------------------------------>
-        <section class="homepage-info-section">
-
-            <div class="homepage-info-section-container">
-                <div class="homepage-info-section-img">
-                    <img src="./assets/images/IMG_0095.JPG" alt="Benton Sleep" loading="lazy">
-                </div>
-                <div class="homepage-info-section-text">
-                    <h2>Place holder H1 tag</h2>
-                    <p>Info about H1 Tag topic goes here</p>
-                </div>
-            </div>
-
-            <div class="homepage-info-section-container">
-                <div class="homepage-info-section-text">
-                    <h2>Place holder H1 tag</h2>
-                    <p>Info about H1 Tag topic goes here</p>
-                </div>
-                <div class="homepage-info-section-img">
-                    <img src="./assets/images/DSCN0388.JPG" alt="Sardor Surogate" loading="lazy">
-                </div>
-            </div>
-
-            <div class="homepage-info-section-container">
-                <div class="homepage-info-section-img">
-                    <img src="./assets/images/Snapchat-585096878.jpg" alt="Keegan Cutey" loading="lazy">
-                </div>
-                <div class="homepage-info-section-text">
-                    <h2>Place holder H1 tag</h2>
-                    <p>Info about H1 Tag topic goes here</p>
-                </div>
-            </div>
-
-        </section>
-
-        <!-- News -------------------------------------------------------------->
-        <section class="homepage-news-container" aria-labelledby="news-title">
-            <div class="homepage-news-header">
-                <h2 id="news-title">News</h2>
-                <p>Sub header</p>
-            </div>
-            <div class="homepage-news-cards">
-                <article class="homepage-news-card">
-                    <img src="./assets/images/IMG_0095.JPG" alt="" loading="lazy">
-                    <h3>Heading Text</h3>
-                    <p>Paragraph</p>
-                </article>
-
-                <article class="homepage-news-card">
-                    <img src="./assets/images/DSCN0388.JPG" alt="" loading="lazy">
-                    <h3>Heading Text</h3>
-                    <p>Paragraph</p>
-                </article>
-
-                <article class="homepage-news-card">
-                    <img src="./assets/images/Snapchat-585096878.jpg" alt="" loading="lazy">
-                    <h3>Heading Text</h3>
-                    <p>Paragraph</p>
-                </article>
-            </div>
-        </section>
-
-        <!-- Subscriptions ------------------------------------------------------>
-        <section class="homepage-subflipbox-container" aria-labelledby="plans-title">
-            <div class="subflipbox-text">
-                <p class="subflipbox-small">Small Message</p>
-                <h2 id="plans-title">Header</h2>
-                <p>Paragraph</p>
-            </div>
-
-            <div class="subflipbox-cards">
-                <div class="subflipbox-card">
-                    <h3>Header</h3>
-                    <p>Paragraph</p>
-                    <button type="button" id="plan1">Subscribe</button>
-                </div>
-
-                <div class="subflipbox-card">
-                    <h3>Header</h3>
-                    <p>Paragraph</p>
-                    <button type="button" id="plan2">Subscribe</button>
-                </div>
-
-                <div class="subflipbox-card">
-                    <h3>Header</h3>
-                    <p>Paragraph</p>
-                    <button type="button" id="plan3">Subscribe</button>
-                </div>
-
-                <div class="subflipbox-card">
-                    <h3>Header</h3>
-                    <p>Paragraph</p>
-                    <button type="button" id="plan4">Subscribe</button>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- Subscribe dialog (opened by the Subscribe buttons) -------------------->
-    <dialog id="subscribe-dialog" aria-labelledby="dialog-title">
-        <div class="dialog-body">
-            <h2 id="dialog-title">Subscribe to <span data-plan-name></span></h2>
-            <form method="dialog" novalidate>
-                <label for="sub-email">Email address</label>
-                <input type="email" id="sub-email" name="email" autocomplete="email" required>
-                <p class="dialog-error" data-error role="alert"></p>
-                <div class="dialog-actions">
-                    <button type="submit">Subscribe</button>
-                    <button type="button" class="dialog-cancel" data-close>Cancel</button>
-                </div>
-            </form>
-            <div class="dialog-done" data-done hidden>
-                <p data-done-text></p>
-                <button type="button" data-close>Close</button>
-            </div>
+      <!-- Bottom-Left Title Block (matches your screenshot layout) -->
+      <div class="hero-content">
+        <div class="hero-accent-line" aria-hidden="true"></div>
+        <div class="hero-text">
+          <div class="reveal-mask">
+            <h1 class="hero-title">Marlowby</h1>
+          </div>
+          <div class="reveal-mask">
+            <p class="hero-subtitle">Experience the life of a small town's culture</p>
+          </div>
         </div>
-    </dialog>
+      </div>
+
+      <!-- Subtle Scroll Indicator -->
+      <a href="#mission" class="scroll-cue" aria-label="Scroll down">
+        <span class="scroll-text">Explore</span>
+        <span class="scroll-line"></span>
+      </a>
+    </section>
+
+    <!-- ==================== INTRO SECTION (SCROLL ANIMATION DEMO) ==================== -->
+    <section class="intro-section" id="mission">
+      <div class="section-container">
+        <div class="section-header reveal-on-scroll">
+          <span class="eyebrow">ONE CITY, ONE BOX</span>
+          <h2>Curated goods from local makers, delivered to your door.</h2>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card reveal-on-scroll" style="--delay: 0.1s">
+            <span class="card-number">01</span>
+            <h3>Handpicked Locally</h3>
+            <p>Every month spotlights a new small town with authentic snacks, crafts, and stories from independent businesses.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll" style="--delay: 0.2s">
+            <span class="card-number">02</span>
+            <h3>Behind the Culture</h3>
+            <p>Each box includes a printed field guide featuring the makers, neighborhoods, and history behind every item.</p>
+          </article>
+
+          <article class="feature-card reveal-on-scroll" style="--delay: 0.3s">
+            <span class="card-number">03</span>
+            <h3>Flexible Plans</h3>
+            <p>Subscribe monthly, pause anytime, or send a one-time spotlight box to friends and family.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
 
     <footer class="site-footer">
         <section class="site-footer-news" aria-labelledby="footerNewsTitle">
