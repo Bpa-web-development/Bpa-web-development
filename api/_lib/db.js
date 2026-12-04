@@ -9,9 +9,16 @@ let runner = null;
 
 const URL_NAMES = ["DATABASE_URL", "POSTGRES_URL", "NEON_DATABASE_URL", "DATABASE_URL_UNPOOLED", "POSTGRES_URL_NON_POOLING"];
 
+// Vercel's Neon integration can add a custom prefix (for example NEON_ or STORAGE_), so after
+// the plain names, also accept <PREFIX>_DATABASE_URL, then <PREFIX>_POSTGRES_URL, and so on.
 export function databaseUrl() {
-    const name = URL_NAMES.find((key) => process.env[key]);
-    return name ? process.env[name] : "";
+    const exact = URL_NAMES.find((key) => process.env[key]);
+    if (exact) return process.env[exact];
+    for (const suffix of URL_NAMES) {
+        const key = Object.keys(process.env).sort().find((name) => name.endsWith("_" + suffix) && process.env[name]);
+        if (key) return process.env[key];
+    }
+    return "";
 }
 
 function schemaStatements() {
