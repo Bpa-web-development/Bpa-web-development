@@ -1,0 +1,63 @@
+# Creates or updates the tables in the team's Neon database (project in the NEON_PROJECT_ID
+# variable). Uses the NEON_API_KEY secret and NEON_PROJECT_ID variable that the Neon GitHub
+# integration adds. Every statement in api/_lib/schema.sql is CREATE ... IF NOT EXISTS, so
+# running this again never deletes data.
+#
+# Runs on its own when the schema changes on main. To run it by hand: GitHub > Actions >
+# "Neon database" > Run workflow.
+name: Neon database
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - api/_lib/schema.sql
+      - scripts/migrate.mjs
+      - .github/workflows/neon-database.yml
+
+concurrency:
+  group: neon-database
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  migrate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - run: npm ci
+
+      - name: Check Neon settings
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+        run: |
+          if [ -z "$NEON_API_KEY" ] || [ -z "$NEON_PROJECT_ID" ]; then
+            echo "::error::NEON_API_KEY secret or NEON_PROJECT_ID variable is missing. Connect this repo in Neon Console > Integrations > GitHub."
+            exit 1
+          fi
+
+      - name: Get the production connection string
+        env:
+          NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          NEON_PROJECT_ID: ${{ vars.NEON_PROJECT_ID }}
+        run: |
+          url="$(npx --yes neon@9.13.0 connection-string --project-id "$NEON_PROJECT_ID" --pooled --no-color --no-analytics | grep -Eo 'postgres(ql)?://[^[:space:]]+' | tail -n 1)"
+          if [ -z "$url" ]; then
+            echo "::error::Could not get a connection string from Neon."
+            exit 1
+          fi
+          echo "::add-mask::$url"
+          echo "DATABASE_URL=$url" >> "$GITHUB_ENV"
+
+      - name: Create or update tables
+        run: npm run db:migrate

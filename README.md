@@ -47,7 +47,7 @@ The project stays a static site with an `api/` folder, so Vercel's **Other** fra
    - **By hand.** In the Neon Console, click **Connect**, choose the **production** branch and the **pooled** connection, and copy the connection string. In Vercel, go to **Settings > Environment Variables** and add it as `DATABASE_URL` for Production and Preview. Then redeploy.
 
    The site also accepts `POSTGRES_URL`, `NEON_DATABASE_URL`, `DATABASE_URL_UNPOOLED` or `POSTGRES_URL_NON_POOLING` if an integration names it differently.
-2. **Tables.** The site creates any missing tables the first time it connects, so this step is optional. To create them ahead of time, either paste `api/_lib/schema.sql` into Neon's SQL Editor and run it, or run locally:
+2. **Tables.** The site creates any missing tables the first time it connects, so this step is optional. The **Neon database** GitHub Action (`.github/workflows/neon-database.yml`) also creates them using the `NEON_API_KEY` secret and `NEON_PROJECT_ID` variable from Neon's GitHub integration. It runs whenever the schema changes on `main`, or by hand from **Actions > Neon database > Run workflow**. You can also paste `api/_lib/schema.sql` into Neon's SQL Editor and run it, or run locally:
    ```bash
    npm i -g vercel
    vercel link
