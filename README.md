@@ -42,8 +42,12 @@ With no `.env.local`, the dev server uses a built-in local database stored in `.
 
 The project stays a static site with an `api/` folder, so Vercel's **Other** framework preset works with no build command.
 
-1. **Database.** In the Vercel dashboard, open the project, go to **Storage**, and create a **Neon** Postgres database connected to this project. Vercel adds `DATABASE_URL` for you.
-2. **Tables.** Either paste `api/_lib/schema.sql` into Neon's SQL Editor and run it, or run locally:
+1. **Database.** The site uses the team's existing Neon project, `proud-mud-65988038` (organization `org-mute-violet-25389310`, [open in Neon](https://console.neon.tech/app/projects/proud-mud-65988038/)). Connect it to Vercel in either of these ways, and do not create a second database:
+   - **Neon-Managed Integration (recommended).** In the Vercel dashboard, open **Marketplace > Connectable Accounts > Neon**, connect the team's Neon account, then link project `proud-mud-65988038` to this Vercel project. Vercel then adds the database variables for you, and each preview deployment gets its own database branch.
+   - **By hand.** In the Neon Console, click **Connect**, choose the **production** branch and the **pooled** connection, and copy the connection string. In Vercel, go to **Settings > Environment Variables** and add it as `DATABASE_URL` for Production and Preview. Then redeploy.
+
+   The site also accepts `POSTGRES_URL`, `NEON_DATABASE_URL`, `DATABASE_URL_UNPOOLED` or `POSTGRES_URL_NON_POOLING` if an integration names it differently.
+2. **Tables.** The site creates any missing tables the first time it connects, so this step is optional. The **Neon database** GitHub Action (`.github/workflows/neon-database.yml`) also creates them using the `NEON_API_KEY` secret and `NEON_PROJECT_ID` variable from Neon's GitHub integration. It runs whenever the schema changes on `main`, or by hand from **Actions > Neon database > Run workflow**. You can also paste `api/_lib/schema.sql` into Neon's SQL Editor and run it, or run locally:
    ```bash
    npm i -g vercel
    vercel link
