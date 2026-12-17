@@ -388,7 +388,7 @@ button {
   width: 100%;
   height: 112%;
   object-fit: cover;
-  object-position: center;
+  object-position: 10% 70%;
   transform: scale(1.06);
   will-change: transform;
   animation: kenBurns 18s ease-out forwards;
