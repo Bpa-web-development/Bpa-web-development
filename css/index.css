@@ -429,9 +429,9 @@ button {
   justify-content: center;
 }
 
-.reveal-mask {
+/* .reveal-mask {
   overflow: hidden;
-}
+} */
 
 .hero-title {
   font-family: var(--font-serif);
